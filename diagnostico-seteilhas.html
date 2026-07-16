@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Instagram | Hotel Sete Ilhas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:       #B8922A;
+  --gold-light: #D4AA44;
+  --gold-pale:  #E8CC88;
+  --gold-nav:   #C4A040;
+  --white:      #FFFFFF;
+  --off-white:  #FAFAF7;
+  --cream:      #F5F0E4;
+  --dark:       #1A1610;
+  --dark-mid:   #2A2218;
+  --mid:        #5A5040;
+  --light:      #8A7A60;
+  --border:     #D4C090;
+  --border-light: #E8DCC0;
+  --ocean:      #2A6080;
+  --ocean-light:#3A7A9A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--dark);
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV - gold like site */
+.nav {
+  background: var(--gold-nav);
+  padding: 0 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.nav-logo span { color: rgba(255,255,255,0.6); }
+.nav-sub {
+  font-size: 0.42rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  display: block;
+  margin-top: 1px;
+}
+.nav-right {
+  font-size: 0.52rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+
+/* HERO - white bg, big number, ocean feel */
+.hero {
+  background: var(--white);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+/* subtle wave decoration */
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, var(--gold-nav), transparent);
+}
+.hero-eyebrow {
+  font-size: 0.58rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold-pale);
+}
+.hero-pretitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 300;
+  color: var(--mid);
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+}
+.hero-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(5.5rem, 16vw, 12rem);
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+  letter-spacing: -0.02em;
+}
+.hero-number-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-top: 14px;
+  display: block;
+}
+.hero-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 40px 0;
+  max-width: 320px;
+}
+.hero-divider::before,
+.hero-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+.hero-divider span {
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+.hero-sub {
+  font-size: 1rem;
+  color: var(--mid);
+  max-width: 500px;
+  line-height: 1.8;
+}
+.hero-sub strong { color: var(--dark); font-weight: 700; }
+
+/* GOLD NAV BAR like site's booking bar */
+.calc-bar {
+  background: var(--gold-nav);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.calc-item {
+  padding: 24px 28px;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+}
+.calc-item:last-child {
+  border-right: none;
+  background: rgba(0,0,0,0.1);
+}
+.calc-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--white);
+  display: block;
+  line-height: 1;
+}
+.calc-label {
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-top: 5px;
+  display: block;
+}
+.calc-note {
+  font-size: 0.6rem;
+  color: var(--light);
+  text-align: center;
+  padding: 10px 60px;
+  background: var(--cream);
+  font-style: italic;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* PROBLEMS - white bg */
+.problems {
+  background: var(--off-white);
+  padding: 80px 60px;
+  border-top: 1px solid var(--border-light);
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+.section-eyebrow {
+  font-size: 0.55rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.section-eyebrow::before,
+.section-eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gold-pale);
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.prob-card {
+  background: var(--white);
+  padding: 36px 28px;
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--gold);
+  position: relative;
+}
+.prob-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--border-light);
+  line-height: 1;
+  position: absolute;
+  top: 16px;
+  right: 20px;
+}
+.prob-icon { font-size: 1.5rem; margin-bottom: 14px; display: block; }
+.prob-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.prob-card p {
+  font-size: 0.82rem;
+  color: var(--mid);
+  line-height: 1.75;
+}
+.prob-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  color: var(--gold);
+}
+
+/* OCEAN DARK SECTION */
+.ocean-section {
+  background: var(--dark-mid);
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.ocean-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 110%, rgba(42,96,128,0.25) 0%, transparent 60%);
+  pointer-events: none;
+}
+.ocean-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.ocean-left .section-title { color: var(--cream); text-align: left; }
+.ocean-left .section-title em { color: var(--gold-light); }
+.ocean-left .section-eyebrow { justify-content: flex-start; }
+.ocean-body {
+  font-size: 0.88rem;
+  color: rgba(245,240,228,0.55);
+  line-height: 1.8;
+  margin-top: 20px;
+}
+.ocean-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.action-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(180,145,42,0.2);
+  border-left: 3px solid var(--gold);
+  padding: 20px 24px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.action-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 28px;
+}
+.action-text strong {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 2px;
+}
+.action-text span {
+  font-size: 0.72rem;
+  color: rgba(245,240,228,0.45);
+}
+
+/* PROOF */
+.proof {
+  background: var(--cream);
+  padding: 80px 60px;
+  border-top: 1px solid var(--border-light);
+}
+.proof-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.proof-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 40px 0;
+}
+.pn {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--gold);
+  padding: 44px 28px;
+}
+.pn-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+.pn-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-top: 10px;
+  display: block;
+}
+.proof-quote {
+  border: 1px solid var(--border);
+  padding: 32px 40px;
+  background: var(--white);
+}
+.proof-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--dark-mid);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* CTA - gold like site nav */
+.cta {
+  background: var(--gold-nav);
+  padding: 96px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 120%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-inner { max-width: 480px; margin: 0 auto; position: relative; z-index: 1; }
+.cta-eyebrow {
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 20px;
+  display: block;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.cta-title em { font-style: italic; color: rgba(255,255,255,0.8); }
+.cta-body {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+/* Button like site: white outlined */
+.cta-btn {
+  display: inline-block;
+  border: 1px solid var(--white);
+  color: var(--white);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 18px 52px;
+  text-decoration: none;
+  transition: all 0.25s;
+  background: transparent;
+}
+.cta-btn:hover {
+  background: var(--white);
+  color: var(--gold-nav);
+}
+.cta-note {
+  margin-top: 16px;
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  padding: 24px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.f-l { font-size: 0.54rem; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; }
+.f-l span { color: var(--gold-light); opacity: 0.65; }
+.f-r { font-size: 0.52rem; color: rgba(255,255,255,0.12); letter-spacing: 0.08em; }
+
+@media (max-width: 860px) {
+  .nav { padding: 0 24px; }
+  .hero { padding: 64px 24px; min-height: auto; }
+  .hero-eyebrow::before, .hero-eyebrow::after { width: 20px; }
+  .calc-bar { grid-template-columns: 1fr 1fr; }
+  .calc-note { padding: 10px 24px; }
+  .problems { padding: 60px 24px; }
+  .problems-grid { grid-template-columns: 1fr; }
+  .ocean-section { padding: 60px 24px; }
+  .ocean-inner { grid-template-columns: 1fr; gap: 40px; }
+  .proof { padding: 60px 24px; }
+  .proof-numbers { grid-template-columns: 1fr; }
+  .cta { padding: 72px 24px; }
+  footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div>
+    <div class="nav-logo">SETE<span>•</span>ILHAS</div>
+    <span class="nav-sub">Hotel · Jurerê · Florianópolis</span>
+  </div>
+  <div class="nav-right">Diagnóstico · Instagram</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Hotel Sete Ilhas · Jurerê</div>
+  <p class="hero-pretitle">O Instagram do hotel pode estar deixando de faturar</p>
+  <span class="hero-number">R$15.750</span>
+  <span class="hero-number-label">todo mês em reservas não geradas</span>
+  <div class="hero-divider"><span>✦</span></div>
+  <p class="hero-sub">
+    Com <strong>17,5 mil seguidores</strong> e apenas <strong>11 a 15 curtidas por post</strong>, o engajamento está em 0,06%, quando deveria estar acima de 1%. O Instagram atual não está trabalhando pelo hotel.
+  </p>
+</section>
+
+<!-- CALC BAR -->
+<div class="calc-bar">
+  <div class="calc-item">
+    <span class="calc-val">R$525</span>
+    <span class="calc-label">Diária média Jurerê</span>
+  </div>
+  <div class="calc-item">
+    <span class="calc-val">3 noites</span>
+    <span class="calc-label">Estadia média</span>
+  </div>
+  <div class="calc-item">
+    <span class="calc-val">10</span>
+    <span class="calc-label">Reservas/mês perdidas</span>
+  </div>
+  <div class="calc-item">
+    <span class="calc-val">R$15.750</span>
+    <span class="calc-label">Total mensal perdido</span>
+  </div>
+</div>
+<p class="calc-note">Estimativa conservadora. Hotéis com estratégia digital ativa em Florianópolis convertem entre 8 e 20 reservas mensais pelas redes sociais.</p>
+
+<!-- PROBLEMS -->
+<div class="problems">
+  <div class="section-header">
+    <div class="section-eyebrow">Por que isso está acontecendo</div>
+    <h2 class="section-title">Os problemas que estão<br><em>bloqueando as reservas</em></h2>
+  </div>
+
+  <div class="problems-grid">
+    <div class="prob-card">
+      <span class="prob-num">01</span>
+      <span class="prob-icon">📉</span>
+      <h3>Engajamento de 0,06% com 17,5 mil seguidores</h3>
+      <p>11 a 15 curtidas por post para uma base de 17.500 seguidores é crítico. O algoritmo para de distribuir o conteúdo e o hotel fica invisível para quem ainda não segue.</p>
+      <span class="prob-tag">Crítico</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">02</span>
+      <span class="prob-icon">💬</span>
+      <h3>Zero resposta a comentários</h3>
+      <p>Nenhuma resposta visível do hotel nos posts analisados. Cada comentário ignorado é uma conversa que poderia virar reserva, e um sinal negativo para o algoritmo.</p>
+      <span class="prob-tag">Crítico · Conversão</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">03</span>
+      <span class="prob-icon">📝</span>
+      <h3>Legendas genéricas que não vendem</h3>
+      <p>"Dias incríveis te aguardam", "Um convite para desacelerar". Frases assim nunca converteram uma reserva. Faltam storytelling, CTA claro e perguntas que geram engajamento.</p>
+      <span class="prob-tag">Alta prioridade</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">04</span>
+      <span class="prob-icon">🎬</span>
+      <h3>Reels com média de 700 a 900 views</h3>
+      <p>Para 17,5 mil seguidores, esse número é muito baixo. Os Reels com melhor performance têm narrativa e tema definido. A maioria não tem nem um nem outro.</p>
+      <span class="prob-tag">Alta prioridade</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">05</span>
+      <span class="prob-icon">🎯</span>
+      <h3>Conteúdo sem segmentação de público</h3>
+      <p>Nenhum conteúdo voltado para casais, lua de mel, ou corporativo. Famílias aparecem, mas sem foco. Um hotel à beira-mar em Jurerê tem pelo menos três públicos distintos para explorar.</p>
+      <span class="prob-tag">Prioridade</span>
+    </div>
+    <div class="prob-card">
+      <span class="prob-num">06</span>
+      <span class="prob-icon">🔗</span>
+      <h3>Bio truncada e CTA fraco</h3>
+      <p>"Garanta sua melhor ta..." está cortada. O link vai para o site genérico, não para reserva direta. Sem WhatsApp visível. O primeiro ponto de contato do hotel não converte.</p>
+      <span class="prob-tag">Ajuste rápido</span>
+    </div>
+  </div>
+</div>
+
+<!-- OCEAN SECTION - ACTIONS -->
+<div class="ocean-section">
+  <div class="ocean-inner">
+    <div class="ocean-left">
+      <div class="section-eyebrow">O que pode mudar</div>
+      <h2 class="section-title">Seis ações para o Instagram<br><em>começar a gerar reservas</em></h2>
+      <p class="ocean-body">O Sete Ilhas tem um produto visual privilegiado: praia, piscina aquecida, pôr do sol, restaurante. Esses ativos existem e não estão sendo usados a favor do hotel.</p>
+    </div>
+    <div class="ocean-right">
+      <div class="action-item">
+        <span class="action-num">1</span>
+        <div class="action-text">
+          <strong>Responder todos os comentários em 24h</strong>
+          <span>Mostrar que há uma pessoa do outro lado. Isso converte.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">2</span>
+        <div class="action-text">
+          <strong>Reels com pôr do sol e piscina toda semana</strong>
+          <span>O produto visual já existe. Falta mostrar em vídeo com narrativa.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">3</span>
+        <div class="action-text">
+          <strong>Legendas com CTA claro em todo post</strong>
+          <span>"Reserve agora pelo link na bio" ou "Chame no WhatsApp".</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">4</span>
+        <div class="action-text">
+          <strong>Conteúdo segmentado por público</strong>
+          <span>Casais, famílias, corporativo. Cada público precisa se ver no feed.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">5</span>
+        <div class="action-text">
+          <strong>Corrigir a bio e link de reserva direta</strong>
+          <span>Bio completa + link direto para booking = mais conversão imediata.</span>
+        </div>
+      </div>
+      <div class="action-item">
+        <span class="action-num">6</span>
+        <div class="action-text">
+          <strong>Tráfego pago no Meta Ads para temporada</strong>
+          <span>Campanhas antecipadas para verão e feriados com alto retorno.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF -->
+<div class="proof">
+  <div class="proof-inner">
+    <div class="section-eyebrow">Resultado comprovado</div>
+    <h2 class="section-title">O que já foi gerado com<br><em>menos de R$900 investidos</em></h2>
+
+    <div class="proof-numbers">
+      <div class="pn">
+        <span class="pn-val">725</span>
+        <span class="pn-label">Contatos de potenciais hóspedes gerados</span>
+      </div>
+      <div class="pn">
+        <span class="pn-val">R$1,25</span>
+        <span class="pn-label">Custo por contato interessado em reservar</span>
+      </div>
+    </div>
+
+    <div class="proof-quote">
+      <p>"Trabalhando com uma pousada da Serra Gaúcha, geramos 725 conversas no WhatsApp com potenciais hóspedes com menos de R$900 em tráfego pago. O mesmo resultado é possível para o Hotel Sete Ilhas, em um dos destinos mais cobiçados do Brasil."</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-inner">
+    <span class="cta-eyebrow">Próximo passo</span>
+    <h2 class="cta-title">Agende uma conversa<br><em>gratuita com Pedro</em></h2>
+    <p class="cta-body">20 a 30 minutos para entender como funciona, tirar dúvidas e ver se faz sentido para o Sete Ilhas.</p>
+    <a href="https://wa.me/5555991011436" class="cta-btn">Pesquisar disponibilidade</a>
+    <p class="cta-note">Gratuito · Sem compromisso · 20 a 30 minutos</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-l">Diagnóstico por <span>Pedro Munareto</span> · Gestor de Instagram e Tráfego Pago</div>
+  <div class="f-r">Exclusivo para Hotel Sete Ilhas · Jurerê · Florianópolis SC</div>
+</footer>
+
+</body>
+</html>
